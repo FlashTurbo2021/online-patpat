@@ -5,7 +5,7 @@ Online PatPat is a Minecraft Fabric mod addon for [PatPat](https://modrinth.com/
 ## Features
 - **Cross-server Synchronization:** Patting works across proxy networks seamlessly.
 - **Auto-Detection:** Automatically extracts the current Server IP (root domain) to use as a shared Room ID, requiring zero configuration.
-- **WebSocket Relay:** Lightweight Node.js relay server for handling all the syncing.
+- **WebSocket Relay:** Lightweight Node.js relay server for handling all the syncing. Check out the [Relay Server Repository](https://github.com/flashturbo2021/online-patpat-relay) to host your own.
 
 ## Requirements
 - **Fabric Loader** >= 0.19.3
