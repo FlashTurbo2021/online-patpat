@@ -132,10 +132,10 @@ public class NoPatPatConfigScreen extends Screen {
 		// GitHub button
 		githubButton = Button.builder(GITHUB, btn -> {
 			try {
-				if (Desktop.isDesktopSupported()) {
-					Desktop.getDesktop().browse(new URI(GITHUB_URL));
-				}
-			} catch (Exception ignored) {}
+				net.minecraft.util.Util.getPlatform().openUri(new URI(GITHUB_URL));
+			} catch (Exception e) {
+				e.printStackTrace();
+			}
 		}).bounds(centerX - 100, startY + lineHeight * 5 + 10, 200, 20)
 				.tooltip(Tooltip.create(Component.literal("Download the relay server from GitHub")))
 				.build();
