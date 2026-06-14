@@ -29,7 +29,7 @@ public class NoPatPatConfigScreen extends Screen {
 	private static final Component CANCEL = Component.literal("Cancel");
 	private static final Component GITHUB = Component.literal("GitHub Server");
 	private static final Component DIRTY_WARN = Component.literal("§eYou have unsaved changes! Apply or Cancel?");
-	private static final String GITHUB_URL = "https://github.com/flash2/no-pat-pat-relay-server";
+	private static final String GITHUB_URL = "https://github.com/FlashTurbo2021/online-patpat-relay";
 
 	private final Screen parent;
 	private boolean dirty = false;
