@@ -1,0 +1,38 @@
+	{
+	"schemaVersion": 1,
+	"id": "online-patpat",
+	"version": "${version}",
+	"name": "Online PatPat",
+	"description": "Online sync addon for PatPat mod. Allows patting other players on servers without PatPat plugin.",
+	"authors": [
+		"flashturbo"
+	],
+	"contact": {
+		"homepage": "https://github.com/",
+		"sources": "https://github.com/"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/online-patpat/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"zov.flashturbo2021.client.NoPatPatClient"
+		],
+		"modmenu": [
+			"zov.flashturbo2021.client.modmenu.NoPatPatModMenuIntegration"
+		]
+	},
+	"mixins": [
+		"no-pat-pat.client.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*",
+		"patpat": "*"
+	},
+	"suggests": {
+		"modmenu": "*"
+	}
+}
