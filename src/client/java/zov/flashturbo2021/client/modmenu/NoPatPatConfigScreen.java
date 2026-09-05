@@ -1,7 +1,6 @@
 package zov.flashturbo2021.client.modmenu;
 
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Checkbox;
 import net.minecraft.client.gui.components.EditBox;
@@ -13,7 +12,6 @@ import net.minecraft.network.chat.Component;
 import zov.flashturbo2021.client.ConfigManager;
 import zov.flashturbo2021.client.PatPatConfigHelper;
 
-import java.awt.Desktop;
 import java.net.URI;
 
 public class NoPatPatConfigScreen extends Screen {
@@ -196,17 +194,17 @@ public class NoPatPatConfigScreen extends Screen {
 		PatPatConfigHelper.applyMode(pendingMode);
 		applied = true;
 		dirty = false;
-		minecraft.setScreen(parent);
+		minecraft.gui.setScreen(parent);
 	}
 
 	private void goBack() {
 		if (dirty && !applied) {
-			minecraft.setScreen(new ConfirmScreen(
+			minecraft.gui.setScreen(new ConfirmScreen(
 				result -> {
 					if (result) {
 						applyChanges();
 					} else {
-						minecraft.setScreen(parent);
+						minecraft.gui.setScreen(parent);
 					}
 				},
 				DIRTY_WARN,
@@ -215,7 +213,7 @@ public class NoPatPatConfigScreen extends Screen {
 				Component.literal("Discard")
 			));
 		} else {
-			minecraft.setScreen(parent);
+			minecraft.gui.setScreen(parent);
 		}
 	}
 
@@ -225,19 +223,19 @@ public class NoPatPatConfigScreen extends Screen {
 	}
 
 	@Override
-	public void render(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
-		super.render(graphics, mouseX, mouseY, delta);
-		graphics.drawCenteredString(this.font, this.title, this.width / 2, 20, 0xFFFFFF);
+	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+		super.extractRenderState(graphics, mouseX, mouseY, delta);
+		graphics.centeredText(this.font, this.title, this.width / 2, 20, 0xFFFFFF);
 		if (ConfigManager.MODE_WEBSOCKET.equals(pendingMode)) {
 			int startY = 50;
 			int lineHeight = 34;
 			int centerX = this.width / 2;
-			graphics.drawString(this.font, HOST_LABEL, centerX - 100, startY + lineHeight * 2, 0xAAAAAA, false);
-			graphics.drawString(this.font, PORT_LABEL, centerX - 100, startY + lineHeight * 3, 0xAAAAAA, false);
-			graphics.drawString(this.font, ROOM_LABEL, centerX - 100, startY + lineHeight * 4, 0xAAAAAA, false);
+			graphics.text(this.font, HOST_LABEL, centerX - 100, startY + lineHeight * 2, 0xAAAAAA, false);
+			graphics.text(this.font, PORT_LABEL, centerX - 100, startY + lineHeight * 3, 0xAAAAAA, false);
+			graphics.text(this.font, ROOM_LABEL, centerX - 100, startY + lineHeight * 4, 0xAAAAAA, false);
 		}
 		if (dirty) {
-			graphics.drawCenteredString(this.font, Component.literal("§e* Unsaved changes"), this.width / 2, this.height - 60, 0xFFFF55);
+			graphics.centeredText(this.font, Component.literal("§e* Unsaved changes"), this.width / 2, this.height - 60, 0xFFFF55);
 		}
 	}
 }

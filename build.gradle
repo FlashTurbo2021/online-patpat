@@ -1,5 +1,5 @@
 plugins {
-	id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
 	id 'maven-publish'
 }
 
@@ -12,6 +12,18 @@ repositories {
 		url = 'https://maven.terraformersmc.com/'
 	}
 	mavenCentral()
+	exclusiveContent {
+		forRepository {
+			maven {
+				name = "Modrinth"
+				url = "https://api.modrinth.com/maven"
+			}
+		}
+		// forRepositories(fg.repository) // Uncomment when using ForgeGradle
+		filter {
+			includeGroup "maven.modrinth"
+		}
+	}
 }
 
 loom {
@@ -28,15 +40,15 @@ loom {
 
 dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
-	mappings loom.officialMojangMappings()
-	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
-	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 	// Commands API
-	modImplementation "net.fabricmc.fabric-api:fabric-command-api-v2:${project.fabric_api_version}"
+	implementation "net.fabricmc.fabric-api:fabric-command-api-v2:${project.fabric_api_version}"
 	// Gson for JSON config
 	implementation 'com.google.code.gson:gson:2.10.1'
 	// ModMenu integration (optional)
-	modCompileOnly "com.terraformersmc:modmenu:13.0.0"
+	implementation "com.terraformersmc:modmenu:${project.modmenu_version}"
+	implementation "maven.modrinth:dw7LChq9:${project.patpat_version}"
 }
 
 processResources {
@@ -49,7 +61,7 @@ processResources {
 }
 
 tasks.withType(JavaCompile).configureEach {
-	it.options.release = 21
+	it.options.release = 25
 }
 
 java {

@@ -13,7 +13,7 @@ import zov.flashturbo2021.client.relay.WebSocketRelayManager;
 @Mixin(targets = "net.lopymine.patpat.client.render.PatPatClientRenderer", remap = false)
 public class PatPatRendererMixin {
 
-    @Inject(method = "registerClientPacket(Lnet/lopymine/patpat/client/render/PatPatClientRenderer$PatPacket;)V", at = @At("HEAD"))
+    @Inject(method = "registerClientPacket", at = @At("HEAD"))
     private static void onRegisterClientPacket(@org.spongepowered.asm.mixin.injection.Coerce Object packet, CallbackInfo ci) {
         if (ConfigManager.isEnabled() && ConfigManager.MODE_WEBSOCKET.equals(ConfigManager.getMode())) {
             if (WebSocketRelayManager.isConnected()) {
