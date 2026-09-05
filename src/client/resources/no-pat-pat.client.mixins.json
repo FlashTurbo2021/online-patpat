@@ -3,7 +3,6 @@
 	"package": "zov.flashturbo2021.client.mixin",
 	"compatibilityLevel": "JAVA_21",
 	"client": [
-		"ExampleClientMixin",
 		"PatPatRendererMixin"
 	],
 	"injectors": {
