@@ -17,10 +17,12 @@ jobs:
       - name: setup jdk
         uses: actions/setup-java@v5
         with:
-          java-version: '25'
+          java-version: '21'
           distribution: 'microsoft'
       - name: make gradle wrapper executable
         run: chmod +x ./gradlew
+      - name: fetch pinned dependencies
+        run: python3 scripts/fetch-dependencies.py
       - name: build
         run: ./gradlew build
       - name: capture build artifacts

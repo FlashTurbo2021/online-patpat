@@ -38,3 +38,8 @@ hs_err_*.log
 replay_*.log
 *.hprof
 *.jfr
+
+# Downloaded build inputs and local test output
+/libs/
+*.log
+__pycache__/

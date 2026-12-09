@@ -1,25 +1,55 @@
-# Online PatPat
+# Online PatPat 1.3.3 — Fabric
 
-Online PatPat is a Minecraft Fabric mod addon for [PatPat](https://modrinth.com/mod/patpat). It adds networking support for servers via a WebSocket relay, allowing players to see each other's pats even if the server itself does not have the PatPat plugin installed (or if it's a proxy server like Velocity where proximity packets don't work natively).
+Оптимизация пакетного режима аддона Online PatPat и порты Fabric для **1.21.1–1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3**.
 
-## Features
-- **Cross-server Synchronization:** Patting works across proxy networks seamlessly.
-- **Auto-Detection:** Automatically extracts the current Server IP (root domain) to use as a shared Room ID, requiring zero configuration.
-- **WebSocket Relay:** Lightweight Node.js relay server for handling all the syncing. Check out the [Relay Server Repository](https://github.com/flashturbo2021/online-patpat-relay) to host your own.
+## Установка
 
-## Requirements
-- **Fabric Loader** >= 0.15.0
-- **Minecraft** 1.21.11
-- **PatPat** >= 1.0.0
+Удалите прежний JAR Online PatPat. Положите в `mods` **один** JAR этого аддона, соответствующий версии Minecraft, Fabric API и PatPat для этой версии. Аддон устанавливается на клиент. Mod Menu необязателен.
 
-## Installation
-1. Install [Fabric](https://fabricmc.net/).
-2. Place the original [PatPat](https://modrinth.com/mod/patpat) mod in your `mods` folder.
-3. Place `online-patpat-1.1.jar` in your `mods` folder.
-4. Launch the game and configure the mod through ModMenu.
+| Minecraft | Java | Fabric Loader минимум | PatPat для проверки | Fabric API для проверки |
+|---|---|---|---|---|
+| 1.21.1 | 21 | 0.18.4 | 1.3.1+1.21.1+fabric | 0.116.17+1.21.1 |
+| 1.21.2 | 21 | 0.18.4 | 1.2.3+1.21.2 | 0.106.1+1.21.2 |
+| 1.21.3 | 21 | 0.18.4 | 1.2.3+1.21.3 | 0.114.1+1.21.3 |
+| 1.21.4 | 21 | 0.18.4 | 1.3.1+1.21.4+fabric | 0.119.4+1.21.4 |
+| 1.21.5 | 21 | 0.18.4 | 1.3.1+1.21.5+fabric | 0.128.2+1.21.5 |
+| 1.21.6 | 21 | 0.18.4 | 1.3.1+1.21.6+fabric | 0.128.2+1.21.6 |
+| 1.21.7 | 21 | 0.18.4 | 1.3.1+1.21.7+fabric | 0.129.0+1.21.7 |
+| 1.21.8 | 21 | 0.18.4 | 1.3.1+1.21.8+fabric | 0.136.1+1.21.8 |
+| 1.21.9 | 21 | 0.18.4 | 1.3.1+1.21.9+fabric | 0.134.1+1.21.9 |
+| 1.21.10 | 21 | 0.18.4 | 1.3.1+1.21.10+fabric | 0.138.4+1.21.10 |
+| 1.21.11 | 21 | 0.18.4 | 1.3.1+1.21.11+fabric | 0.141.4+1.21.11 |
+| 26.1 | 25 | 0.19.3 | 1.3.1+26.1+fabric | 0.145.1+26.1 |
+| 26.1.1 | 25 | 0.19.3 | 1.3.1+26.1+fabric | 0.145.4+26.1.1 |
+| 26.1.2 | 25 | 0.19.3 | 1.3.1+26.1+fabric | 0.155.3+26.1.2 |
+| 26.2 | 25 | 0.19.3 | 1.3.2+26.2+fabric | 0.161.0+26.2 |
+| 26.3 | 25 | 0.19.3 | 1.3.2+26.3+fabric | 0.165.0+26.3 |
 
-## Building
-```bash
-./gradlew build
-```
-The compiled jar will be located in `build/libs/`.
+[PatPat](https://modrinth.com/mod/patpat) и [Fabric API](https://modrinth.com/mod/fabric-api) устанавливаются отдельно. ProxLib входит в JAR Online PatPat; Fabric Loader выбирает одну подходящую версию, если библиотека уже установлена отдельно или вложена в PatPat.
+
+## Исправления
+
+- Default больше не передаёт строку названия стиля. Остальные встроенные стили используют двухбайтовый идентификатор.
+- Ограничение отправки учитывает реальное число обычных пакетов ProxLib: бюджет 20 пакетов/с, без очереди отложенных поглаживаний. При непрерывном удержании удалённые паты отправляются примерно дважды в секунду; локальная анимация сохраняется.
+- На сервере с нативным протоколом PatPat аддон больше не принуждает ProxLib включаться повторно.
+- Настройки анимации кэшируются до перезагрузки ресурсов; PNG больше не декодируется при каждом запросе анимации. Поток и NativeImage закрываются после чтения размеров.
+- Восстановлена регистрация и отправка ProxLib для PatPat 1.3.1 на 1.21.x и 26.1.x, где соответствующие методы пустые.
+- Обновлены API экранов, команд, анимации руки и mixin’ы для 26.x.
+
+Получатель с новой версией понимает старый строковый формат. Старый аддон видит новые компактные стили как default; для одинаковых нестандартных стилей обновите аддон у обоих игроков. Базовый PatPat по-прежнему понимает ID сущности.
+
+Проверенное снижение числа пакетов на один пат при ID сущности 12345: default **17 → 9**, meow_meow **18 → 10**, длинный стиль **36 → 10**. Это измерение реального кодировщика ProxLib, а не замер сетевого пинга. Ограничитель снижает нагрузку, но не гарантирует отсутствие задержек на любом сервере.
+
+Для новых портов 1.21.1–1.21.10: `python3 scripts/build-backports.py`. Адаптации API находятся в `scripts/prepare-legacy.py`; проверка запуска — в `scripts/smoke-backports.py` (нужен изолированный X display).
+
+## Сборка из исходников
+
+`python3 scripts/fetch-dependencies.py` получает закреплённые зависимости и проверяет SHA-512. Затем `scripts/build-all.sh` собирает отдельные JAR, запускает регрессионные проверки и создаёт `../dist`. Пути JDK задаются через `JAVA21_HOME` и `JAVA25_HOME`.
+
+Отдельно: `JAVA_HOME=/path/to/jdk21 ./gradlew build` для 1.21.11; `JAVA_HOME=/path/to/jdk25 ./versions/gradlew -p versions/26.3 build` для соответствующего порта. На системах с обновлённым JDK и ошибкой запуска jspawnhelper используйте `JAVA_TOOL_OPTIONS=-Djdk.lang.Process.launchMechanism=FORK`.
+
+Общие исходники находятся в `src/client/java`; `common.gradle` применяет адаптации имён API при подготовке исходников 26.x. Данные встроенных стилей сохранены. ProxLib включён в выпускаемый JAR как вложенный мод Fabric.
+
+Исходный Online PatPat: FlashTurbo2021, CC0-1.0 (см. LICENSE). PatPat: LopyMine и участники, LGPL-3.0-only. ProxLib: enderkill98, MIT. Лицензия ProxLib включена в комплект аддона; игровые классы и код PatPat не включены.
+
+Порты и автоматизация проверок подготовлены при помощи Codex. Уровень проверки и ограничения описаны в VERIFICATION.md.

@@ -1,0 +1,71 @@
+{
+  "patpat-1.2.4.jar": {
+    "url": "https://cdn.modrinth.com/data/dw7LChq9/versions/xFScpfft/PatPat-1.2.4%2B1.21.11.jar",
+    "sha512": "2960ec93789799f4fee187f6f6265dcdabbe7dfebad4289b9929de0a682726b97609f80f6ccb7fd4dab9bcc8d6916731d04224554c8e8850e9b25d47944880df"
+  },
+  "patpat-26.1.jar": {
+    "url": "https://cdn.modrinth.com/data/dw7LChq9/versions/6x7D8Zul/PatPat-1.3.1%2B26.1%2Bfabric.jar",
+    "sha512": "8dda6690b156d8aabf5d6807dbb869e317fd4510ef3c427de95458fdff8f03799497137455fd51b5cf04dcc5927daf9fe893c56c83377ff82909fad3a7d91f35"
+  },
+  "patpat-26.2.jar": {
+    "url": "https://cdn.modrinth.com/data/dw7LChq9/versions/VIFZrWcO/PatPat-1.3.2%2B26.2%2Bfabric.jar",
+    "sha512": "87eb43e166e39237d775afc8712a4caf4278f780e423324f9b5361c88037127640ac251271d808a4faef14c09e23d2207a1bcebb9d3e8d0838a696655317ec9f"
+  },
+  "patpat-26.3.jar": {
+    "url": "https://cdn.modrinth.com/data/dw7LChq9/versions/WVRk2pJA/PatPat-1.3.2%2B26.3%2Bfabric.jar",
+    "sha512": "dce5f88145093640ef7fe159e1ff24d2860e07ff4b3f549839948440bce8ff7ab0bb909c2f21baac86585489fd15962176750ce630f324a27225a171d3f5ed33"
+  },
+  "proxlib-26.1.jar": {
+    "url": "https://cdn.modrinth.com/data/hOMvyVn6/versions/LqEKJKVP/proxlib-0.2.4%2B26.1.jar",
+    "sha512": "da70114b221ec31f08239ef21a1035553385e1cba3c2bafbdd36e33ac281347074a8da86b140fb049b802997e7678b01e57f7c9dd72876b58d654a0dff1d5e66"
+  },
+  "proxlib.jar": {
+    "extract_from": "patpat-1.2.4.jar",
+    "member": "META-INF/jars/proxlib-0.2.4+1.21.jar",
+    "sha512": "50957a1ea678d604543553f240f64e073a70e0947f81daf7ff7287aa6debcd4f7ba190a76425331a7ca034e66d32de645de174d503c32f685cde593b2f454298"
+  },
+  "patpat-1.21.10.jar": {
+    "url": "https://cdn.modrinth.com/data/dw7LChq9/versions/IY2wv7fA/PatPat-1.3.1%2B1.21.10%2Bfabric.jar",
+    "sha512": "d6090a0ea12146c5015ef16a4941b55cbb200426606827ac8c83d38292283141b5909e517c4b9174e9812a304f23afc2e0c80bee83f278aa7090f5ec8a696181"
+  },
+  "patpat-1.21.9.jar": {
+    "url": "https://cdn.modrinth.com/data/dw7LChq9/versions/TXiWwyDP/PatPat-1.3.1%2B1.21.9%2Bfabric.jar",
+    "sha512": "bb6f82bfcef132891daf9100d467d6f0f6f4ac26346f75da190ee6f3d4734ef94e0f093ac30337860d3255d590e77ac14e1408cf0e1cf1303619ab230ac97cee"
+  },
+  "patpat-1.21.8.jar": {
+    "url": "https://cdn.modrinth.com/data/dw7LChq9/versions/kgZWoANK/PatPat-1.3.1%2B1.21.8%2Bfabric.jar",
+    "sha512": "acf954ce6a33837a8fcf46561383085c629acb7adeccaba3bd0f89fe437a66ba0992d58d462bdcc03c5218db50e460ef3ca77cd89746d3f769099a0da867fe97"
+  },
+  "patpat-1.21.7.jar": {
+    "url": "https://cdn.modrinth.com/data/dw7LChq9/versions/KNgGHAV5/PatPat-1.3.1%2B1.21.7%2Bfabric.jar",
+    "sha512": "a5e99932b02131da777e12f9a25e23db0a914d447875320eb56216216388ec5bfe9f0b24188b39abd3f03ebcd839035306e63359ba7d9aebb95b951792c7020e"
+  },
+  "patpat-1.21.6.jar": {
+    "url": "https://cdn.modrinth.com/data/dw7LChq9/versions/l42tsjip/PatPat-1.3.1%2B1.21.6%2Bfabric.jar",
+    "sha512": "1a37d34bfa443d8f698a04ddccfc3d0dbc86d34db59e67baa17e44ab5f19668592426aba7022af809f2397b733be65ee6178956b7312a1447f215280c00e4102"
+  },
+  "patpat-1.21.5.jar": {
+    "url": "https://cdn.modrinth.com/data/dw7LChq9/versions/amEYyy0m/PatPat-1.3.1%2B1.21.5%2Bfabric.jar",
+    "sha512": "1e4874a3f5285a046b91217be9c366df2f5d276df2a801811cc78a13df88aecdccde0457abfe7d506bbe85b545ed3f658ba469046c3e17b9859ad7c14c3133a0"
+  },
+  "patpat-1.21.4.jar": {
+    "url": "https://cdn.modrinth.com/data/dw7LChq9/versions/RgxSZon8/PatPat-1.3.1%2B1.21.4%2Bfabric.jar",
+    "sha512": "26452f8adafb952aa3467b235b795d305a2a4466d3d8edff56abf7659aaa731f42a917336a41f824ef888e9bc2b6cb76ce6c922a3c7f415875f77881f801daf2"
+  },
+  "patpat-1.21.1.jar": {
+    "url": "https://cdn.modrinth.com/data/dw7LChq9/versions/TPDmfm0v/PatPat-1.3.1%2B1.21.1%2Bfabric.jar",
+    "sha512": "aeb5cfa6ffb49dad09221cebe8d0fc46de52b15c75febb1e4d8b5c4f4778a58deb88dc648cdf97f628954b2d34ea79a36db2970648ff37fc00fc1fb6f05dda7f"
+  },
+  "patpat-1.21.3.jar": {
+    "url": "https://cdn.modrinth.com/data/dw7LChq9/versions/1Yep4Pr2/PatPat-1.2.3%2B1.21.3.jar",
+    "sha512": "9faacb5cdb186c2ca65258a96f070ab2abed3425d9cc9b5e38444cc14ed6e2ee5c7591e13b2e3cf6fe6e81da9d486d502f767e817e72dfab345a91cbbfb645e7"
+  },
+  "patpat-1.21.2.jar": {
+    "url": "https://cdn.modrinth.com/data/dw7LChq9/versions/bNZRCa4t/PatPat-1.2.3%2B1.21.2.jar",
+    "sha512": "6da88133a2e2e13efb6201c776cbb79a720f79648ee779dc87bf0abd9c6b2638e7530db4b411aa2587404009458775aa805335d7620373c80333758b05c6e933"
+  },
+  "patpat-1.21.11.jar": {
+    "url": "https://cdn.modrinth.com/data/dw7LChq9/versions/z8VBk6yE/PatPat-1.3.1%2B1.21.11%2Bfabric.jar",
+    "sha512": "39387654a6299cde63357e14785080211aeb01081b3de89c0bb15f27c30ba60639e8931af9da3644bd04a27b822f92b3c4572d19140af87af796d6a3e8175a33"
+  }
+}

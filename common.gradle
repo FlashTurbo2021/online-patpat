@@ -1,0 +1,156 @@
+version = project.mod_version
+group = project.maven_group
+
+repositories {
+	flatDir { dirs file(project.proxlib_jar).parentFile }
+	maven {
+		name = 'Terraformers'
+		url = 'https://maven.terraformersmc.com/'
+        content { includeGroup 'com.terraformersmc' }
+	}
+	maven {
+		name = 'Modrinth'
+		url = 'https://api.modrinth.com/maven'
+		content {
+			includeGroup "maven.modrinth"
+		}
+	}
+	mavenCentral()
+}
+
+loom {
+	splitEnvironmentSourceSets()
+
+	mods {
+		"no-pat-pat" {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
+
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	if (!project.modern.toBoolean()) mappings loom.officialMojangMappings()
+	add(project.modern.toBoolean() ? "implementation" : "modImplementation", "net.fabricmc:fabric-loader:${project.loader_version}")
+	add(project.modern.toBoolean() ? "implementation" : "modImplementation", "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}")
+	// Gson for JSON config
+	implementation 'com.google.code.gson:gson:2.10.1'
+	// ModMenu integration (optional)
+	add(project.modern.toBoolean() ? "compileOnly" : "modCompileOnly", "com.terraformersmc:modmenu:${project.modmenu_version}")
+	// PatPat local
+	add(project.modern.toBoolean() ? "implementation" : "modImplementation", files(project.patpat_jar))
+	add(project.modern.toBoolean() ? "implementation" : "modImplementation", files(project.proxlib_jar))
+	include group: 'local.proxlib', name: file(project.proxlib_jar).name.replaceFirst(/\.jar$/, ''), version: '0.2.4'
+}
+
+processResources {
+	def version = project.version
+	inputs.property "version", version
+	inputs.property "minecraftRange", project.minecraft_range
+	inputs.property "javaVersion", project.java_version
+	inputs.property "loaderVersion", project.loader_version
+	inputs.property "patpatRange", project.patpat_range
+
+	filesMatching("fabric.mod.json") {
+		expand version: version, minecraftRange: project.minecraft_range, javaVersion: project.java_version, loaderVersion: project.loader_version, patpatRange: project.patpat_range
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = project.java_version.toInteger()
+}
+
+java {
+	withSourcesJar()
+
+	sourceCompatibility = JavaVersion.toVersion(project.java_version)
+	targetCompatibility = JavaVersion.toVersion(project.java_version)
+}
+
+jar {
+	def projectName = project.name
+	inputs.property "projectName", projectName
+	from("${sharedRoot}/LICENSE") {
+		rename { "${it}_$projectName"}
+	}
+	from("${sharedRoot}/licenses/ProxLib-MIT.txt")
+}
+
+publishing {
+	publications {
+		create("mavenJava", MavenPublication) {
+			from components.java
+		}
+	}
+
+	repositories {
+	}
+}
+
+sourceSets {
+    main.java.setSrcDirs(["${sharedRoot}/src/main/java"])
+    main.resources.setSrcDirs(["${sharedRoot}/src/main/resources"])
+    client.java.setSrcDirs(["${sharedRoot}/src/client/java"])
+    client.resources.setSrcDirs(["${sharedRoot}/src/client/resources"])
+    test.java.setSrcDirs(["${sharedRoot}/src/test/java"])
+    test.compileClasspath += sourceSets.client.output + sourceSets.client.compileClasspath
+    test.runtimeClasspath += sourceSets.client.output + sourceSets.client.runtimeClasspath
+}
+tasks.register('packetRegressionTest', JavaExec) {
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'zov.flashturbo2021.client.network.PacketRegressionTest'
+}
+tasks.named('check') { dependsOn tasks.named('packetRegressionTest') }
+// Regression coverage is a standalone main so it also runs without a JUnit engine.
+tasks.named('test') { failOnNoDiscoveredTests = false }
+
+if (project.modern.toBoolean()) {
+    def prepared = layout.buildDirectory.dir('generated/clientJava')
+    tasks.register('prepareClientSources', Sync) {
+        from("${sharedRoot}/src/client/java")
+        into(prepared)
+        inputs.property('minecraftVersion', project.minecraft_version)
+        filter { String line ->
+            if (!project.minecraft_version.startsWith('26.1')) {
+                line = line.replace('whoPatted.getUuid()', 'whoPatted.uuid()')
+                line = line.replace('PlayerConfig.currentSession().getUuid()', 'PlayerConfig.currentSession().uuid()')
+                line = line.replace('getMethod("getUuid")', 'getMethod("uuid")')
+            }
+            line = line.replace('ClientCommandManager', 'ClientCommands')
+            line = line.replace('GuiGraphics', 'GuiGraphicsExtractor')
+            line = line.replace('void render(', 'void extractRenderState(')
+            line = line.replace('super.render(', 'super.extractRenderState(')
+            line = line.replace('.drawCenteredString(', '.centeredText(')
+            line = line.replace('.drawString(', '.text(')
+            if (!project.minecraft_version.startsWith('26.1')) {
+                line = line.replace('.setScreen(', '.setScreenAndShow(')
+            }
+            if (project.minecraft_version == '26.3') {
+                line = line.replace('net.minecraft.util.Util.getPlatform().openUri(new URI(GITHUB_URL));', 'defaultHandleClickEvent(new net.minecraft.network.chat.ClickEvent.OpenUrl(new URI(GITHUB_URL)), minecraft, this);')
+                line = line.replace('localPlayer.swing(net.minecraft.world.InteractionHand.MAIN_HAND, true)',
+                    'localPlayer.swing(net.minecraft.world.InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, true)')
+            }
+            line.replace('PatPatClientRenderer$PatPacket', 'PatPatClientRenderer$PacketPat')
+        }
+    }
+    sourceSets.client.java.setSrcDirs([prepared])
+    tasks.named('compileClientJava') { dependsOn tasks.named('prepareClientSources') }
+    tasks.named('sourcesJar') { dependsOn tasks.named('prepareClientSources') }
+}
+
+if (project.findProperty('legacy') == 'true') {
+    def prepared = layout.buildDirectory.dir('generated/legacyClientJava')
+    tasks.register('prepareLegacySources', Exec) {
+        inputs.dir("${sharedRoot}/src/client/java")
+        inputs.file("${sharedRoot}/scripts/prepare-legacy.py")
+        inputs.property('minecraftVersion', project.minecraft_version)
+        outputs.dir(prepared)
+        commandLine 'python3', "${sharedRoot}/scripts/prepare-legacy.py", project.minecraft_version, prepared.get().asFile.absolutePath
+    }
+    sourceSets.client.java.setSrcDirs([prepared])
+    tasks.named('compileClientJava') { dependsOn tasks.named('prepareLegacySources') }
+    tasks.named('sourcesJar') { dependsOn tasks.named('prepareLegacySources') }
+}

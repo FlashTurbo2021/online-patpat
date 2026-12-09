@@ -1,15 +1,22 @@
 {
-	"required": true,
-	"package": "zov.flashturbo2021.client.mixin",
-	"compatibilityLevel": "JAVA_21",
-	"client": [
-		"ExampleClientMixin",
-		"PatPatRendererMixin"
-	],
-	"injectors": {
-		"defaultRequire": 1
-	},
-	"overwrites": {
-		"requireAnnotations": true
-	}
+  "required": true,
+  "package": "zov.flashturbo2021.client.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "ExampleClientMixin",
+    "PatPatRendererMixin",
+    "PatEntityStyleMixin",
+    "PatPatClientManagerMixin",
+    "PatPatClientSoundManagerMixin",
+    "PatPatClientProxLibPacketManagerMixin",
+    "PatPatClientPacketManagerMixin",
+    "PatPatResourceReloadMixin",
+    "PatPatAnimationTextureMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
 }

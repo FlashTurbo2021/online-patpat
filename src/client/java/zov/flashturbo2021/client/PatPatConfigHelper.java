@@ -167,8 +167,6 @@ public class PatPatConfigHelper {
             if (packetMode) {
                 zov.flashturbo2021.client.relay.WebSocketRelayManager.disconnect();
 
-                // Reset the flag that disables ProxLib when a server PatPat packet is received
-                resetProxLibManagerFlags();
 
                 // Packet Mode: enable proximity packets, blacklist, max 5, clear whitelist, disable native relay
                 if (setProximityPacketsEnabled != null) {
@@ -252,19 +250,4 @@ public class PatPatConfigHelper {
         return isAvailable();
     }
 
-    private static void resetProxLibManagerFlags() {
-        try {
-            Class<?> proxLibManager = Class.forName("net.lopymine.patpat.client.packet.PatPatClientProxLibManager");
-            Field disabledField = proxLibManager.getDeclaredField("disabledBecauseReceivedPacketFromServer");
-            disabledField.setAccessible(true);
-            disabledField.setBoolean(null, false);
-            LOGGER.info("[NoPatPat] Reset PatPatClientProxLibManager.disabledBecauseReceivedPacketFromServer flag");
-        } catch (ClassNotFoundException e) {
-            LOGGER.warn("[NoPatPat] PatPatClientProxLibManager not found, skipping flag reset");
-        } catch (NoSuchFieldException e) {
-            LOGGER.warn("[NoPatPat] disabledBecauseReceivedPacketFromServer field not found, skipping flag reset");
-        } catch (Exception e) {
-            LOGGER.warn("[NoPatPat] Failed to reset PatPatClientProxLibManager flags: {}", e.getMessage());
-        }
-    }
 }

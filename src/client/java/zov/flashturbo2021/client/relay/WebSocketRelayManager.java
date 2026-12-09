@@ -85,11 +85,16 @@ public class WebSocketRelayManager {
     public static void sendPat(int targetEntityId) {
         if (!connected || webSocket == null) return;
 
-        JsonObject json = new JsonObject();
-        json.addProperty("type", "pat");
-        json.addProperty("target_entity_id", targetEntityId);
+                JsonObject json = new JsonObject();
+		json.addProperty("type", "pat");
+		json.addProperty("target_entity_id", targetEntityId);
+		json.addProperty("style", zov.flashturbo2021.client.ConfigManager.getPatStyle());
+		Minecraft mc = Minecraft.getInstance();
+		if (mc.player != null) {
+			json.addProperty("from", mc.player.getUUID().toString());
+		}
 
-        webSocket.sendText(json.toString(), true);
+		webSocket.sendText(json.toString(), true);
         LOGGER.debug("Sent pat to relay: target={}", targetEntityId);
     }
 
@@ -143,12 +148,13 @@ public class WebSocketRelayManager {
             JsonObject json = JsonParser.parseString(message).getAsJsonObject();
             String type = json.get("type").getAsString();
 
-            if ("pat".equals(type)) {
-                int targetEntityId = json.get("target_entity_id").getAsInt();
-                String fromUuid = json.has("from") ? json.get("from").getAsString() : null;
-                LOGGER.debug("Received pat from relay: target={}, from={}", targetEntityId, fromUuid);
-                PatPatRendererIntegration.registerRelayPat(targetEntityId, fromUuid);
-            } else if ("auth_success".equals(type)) {
+                        if ("pat".equals(type)) {
+				int targetEntityId = json.get("target_entity_id").getAsInt();
+				String fromUuid = json.has("from") ? json.get("from").getAsString() : null;
+				String style = json.has("style") ? json.get("style").getAsString() : "default";
+				LOGGER.debug("Received pat from relay: target={}, from={}, style={}", targetEntityId, fromUuid, style);
+				PatPatRendererIntegration.registerRelayPat(targetEntityId, fromUuid, style);
+			} else if ("auth_success".equals(type)) {
                 LOGGER.info("Relay authenticated, room size: {}", json.get("room_size"));
             } else if ("error".equals(type)) {
                 LOGGER.warn("Relay error: {}", json.get("error").getAsString());

@@ -1,0 +1,92 @@
+{
+  "style.meow_meow": {
+    "category": "player",
+    "sounds": [
+      "online-patpat:meow"
+    ]
+  },
+  "style.murmur": {
+    "category": "player",
+    "sounds": [
+      "online-patpat:murmur"
+    ]
+  },
+  "style.metal_pipe": {
+    "category": "player",
+    "sounds": [
+      "online-patpat:metal_pipe"
+    ]
+  },
+  "style.tickle_me_v1_6": {
+    "category": "player",
+    "sounds": [
+      "online-patpat:tickle_me_v1_6"
+    ]
+  },
+  "style.piston_animation": {
+    "category": "player",
+    "sounds": [
+      "online-patpat:piston_animation"
+    ]
+  },
+  "style.blahaj_no_dave": {
+    "category": "player",
+    "sounds": [
+      "online-patpat:blahaj_no_dave"
+    ]
+  },
+  "style.pyatochka_patpat": {
+    "category": "player",
+    "sounds": [
+      "online-patpat:pyatochka_patpat"
+    ]
+  },
+  "style.pointed_dripstone": {
+    "category": "player",
+    "sounds": [
+      "online-patpat:pointed_dripstone"
+    ]
+  },
+  "style.bonk_bonk_animation": {
+    "category": "player",
+    "sounds": [
+      "online-patpat:bonk_bonk_animation"
+    ]
+  },
+  "style.nuke-patpat": {
+    "category": "player",
+    "sounds": [
+      "online-patpat:nuke-patpat"
+    ]
+  },
+  "style.maceanimation": {
+    "category": "player",
+    "sounds": [
+      "online-patpat:maceanimation"
+    ]
+  },
+  "style.pizza": {
+    "category": "player",
+    "sounds": [
+      "online-patpat:pizza"
+    ]
+  },
+  "style.explosion_animation": {
+    "category": "player",
+    "sounds": [
+      "online-patpat:explosion_animation"
+    ]
+  },
+  "style.patpat_loomian_ecstatic_v1_11": {
+    "category": "player",
+    "sounds": [
+      "online-patpat:patpat_loomian_ecstatic_v1_11"
+    ]
+  },
+  "style.stop_i_not_pleased": {
+    "category": "player",
+    "sounds": [
+      "online-patpat:stop_i_not_pleased"
+    ]
+  }
+}

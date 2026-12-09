@@ -38,7 +38,9 @@ public class NoPatPatConfigScreen extends Screen {
 	private String pendingHost;
 	private int pendingPort;
 	private String pendingRoom;
+	private String pendingStyle;
 	private boolean applied = false;
+	private long previewStarted = System.nanoTime();
 
 	private Checkbox enabledCheckbox;
 	private Button modeButton;
@@ -57,6 +59,7 @@ public class NoPatPatConfigScreen extends Screen {
 		this.pendingHost = ConfigManager.getWebsocketHost();
 		this.pendingPort = ConfigManager.getWebsocketPort();
 		this.pendingRoom = ConfigManager.getRoomName();
+		this.pendingStyle = ConfigManager.getPatStyle();
 	}
 
 	public static Screen createScreen(Screen parent) {
@@ -98,8 +101,28 @@ public class NoPatPatConfigScreen extends Screen {
 				.build();
 		this.addRenderableWidget(modeButton);
 
-		// Host edit
-		hostEdit = new EditBox(this.font, centerX - 100, startY + lineHeight * 2 + 10, 200, 20, Component.literal("Host"));
+		// Style button
+		Button styleButton = Button.builder(getStyleComponent(), btn -> {
+			java.util.List<zov.flashturbo2021.client.style.PatStyle> styles = new java.util.ArrayList<>(zov.flashturbo2021.client.style.PatStyleRegistry.getStyles());
+			int currentIndex = -1;
+			for (int i = 0; i < styles.size(); i++) {
+				if (styles.get(i).id().equals(pendingStyle)) {
+					currentIndex = i;
+					break;
+				}
+			}
+			int nextIndex = (currentIndex + 1) % styles.size();
+			pendingStyle = styles.get(nextIndex).id();
+			previewStarted = System.nanoTime();
+			btn.setMessage(getStyleComponent());
+			markDirty();
+		}).bounds(centerX - 100, startY + lineHeight * 2, 200, 20)
+				.tooltip(Tooltip.create(Component.literal("Select the PatPat style/animation you want to use")))
+				.build();
+		this.addRenderableWidget(styleButton);
+
+		// Host edit (shift down)
+		hostEdit = new EditBox(this.font, centerX - 100, startY + lineHeight * 3 + 10, 200, 20, Component.literal("Host"));
 		hostEdit.setValue(pendingHost);
 		hostEdit.setResponder(v -> {
 			pendingHost = v;
@@ -108,7 +131,7 @@ public class NoPatPatConfigScreen extends Screen {
 		this.addRenderableWidget(hostEdit);
 
 		// Port edit
-		portEdit = new EditBox(this.font, centerX - 100, startY + lineHeight * 3 + 10, 200, 20, Component.literal("Port"));
+		portEdit = new EditBox(this.font, centerX - 100, startY + lineHeight * 4 + 10, 200, 20, Component.literal("Port"));
 		portEdit.setValue(String.valueOf(pendingPort));
 		portEdit.setResponder(v -> {
 			try {
@@ -121,7 +144,7 @@ public class NoPatPatConfigScreen extends Screen {
 		this.addRenderableWidget(portEdit);
 
 		// Room edit
-		roomEdit = new EditBox(this.font, centerX - 100, startY + lineHeight * 4 + 10, 200, 20, Component.literal("Room ID"));
+		roomEdit = new EditBox(this.font, centerX - 100, startY + lineHeight * 5 + 10, 200, 20, Component.literal("Room ID"));
 		roomEdit.setValue(pendingRoom);
 		roomEdit.setResponder(v -> {
 			pendingRoom = v;
@@ -136,7 +159,7 @@ public class NoPatPatConfigScreen extends Screen {
 			} catch (Exception e) {
 				e.printStackTrace();
 			}
-		}).bounds(centerX - 100, startY + lineHeight * 5 + 10, 200, 20)
+		}).bounds(centerX - 100, startY + lineHeight * 6 + 10, 200, 20)
 				.tooltip(Tooltip.create(Component.literal("Download the relay server from GitHub")))
 				.build();
 		this.addRenderableWidget(githubButton);
@@ -158,6 +181,11 @@ public class NoPatPatConfigScreen extends Screen {
 		this.addRenderableWidget(cancelButton);
 
 		updateFieldsVisibility();
+	}
+
+	private Component getStyleComponent() {
+		zov.flashturbo2021.client.style.PatStyle style = zov.flashturbo2021.client.style.PatStyleRegistry.getStyle(pendingStyle);
+		return Component.literal("Style: §e" + style.name());
 	}
 
 	private Component getModeComponent() {
@@ -187,6 +215,7 @@ public class NoPatPatConfigScreen extends Screen {
 		ConfigManager.setWebsocketHost(pendingHost);
 		ConfigManager.setWebsocketPort(pendingPort);
 		ConfigManager.setRoomName(pendingRoom);
+		ConfigManager.setPatStyle(pendingStyle);
 		if (ConfigManager.MODE_WEBSOCKET.equals(pendingMode)) {
 			java.util.List<String> urls = new java.util.ArrayList<>();
 			urls.add("ws://" + pendingHost + ":" + pendingPort);
@@ -224,6 +253,32 @@ public class NoPatPatConfigScreen extends Screen {
 		goBack();
 	}
 
+    private void renderStylePreview(GuiGraphics graphics) {
+        var style = zov.flashturbo2021.client.style.PatStyleRegistry.getStyle(pendingStyle);
+        var animation = "default".equals(style.id())
+                ? net.lopymine.patpat.client.config.resourcepack.CustomAnimationSettingsConfig.DEFAULT_PATPAT_ANIMATION
+                : zov.flashturbo2021.client.style.StyleAnimationCache.get(style);
+        int frames = Math.max(1, animation.getFrameConfig().totalFrames());
+        int textureWidth = animation.getTextureWidth();
+        int textureHeight = animation.getTextureHeight();
+        if (textureWidth < frames || textureHeight <= 0) return;
+        int frameWidth = textureWidth / frames;
+        long elapsed = (System.nanoTime() - previewStarted) / 1_000_000L;
+        int duration = Math.max(1, animation.getDuration());
+        int frame = (int) ((elapsed % duration) * frames / duration);
+        int size = Math.max(16, Math.min(48, this.width / 2 - 112));
+        float scale = Math.min((float) size / frameWidth, (float) size / textureHeight);
+        int drawWidth = Math.max(1, Math.round(frameWidth * scale));
+        int drawHeight = Math.max(1, Math.round(textureHeight * scale));
+        int x = this.width / 2 + 108;
+        int y = 108;
+        graphics.fill(x - 2, y - 2, x + size + 2, y + size + 2, 0x88000000);
+        graphics.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, animation.getTexture(),
+                x + (size - drawWidth) / 2, y + (size - drawHeight) / 2,
+                (float) (frame * frameWidth), 0.0F, drawWidth, drawHeight,
+                frameWidth, textureHeight, textureWidth, textureHeight);
+    }
+
 	@Override
 	public void render(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
 		super.render(graphics, mouseX, mouseY, delta);
@@ -232,10 +287,11 @@ public class NoPatPatConfigScreen extends Screen {
 			int startY = 50;
 			int lineHeight = 34;
 			int centerX = this.width / 2;
-			graphics.drawString(this.font, HOST_LABEL, centerX - 100, startY + lineHeight * 2, 0xAAAAAA, false);
-			graphics.drawString(this.font, PORT_LABEL, centerX - 100, startY + lineHeight * 3, 0xAAAAAA, false);
-			graphics.drawString(this.font, ROOM_LABEL, centerX - 100, startY + lineHeight * 4, 0xAAAAAA, false);
+			graphics.drawString(this.font, HOST_LABEL, centerX - 100, startY + lineHeight * 3, 0xAAAAAA, false);
+			graphics.drawString(this.font, PORT_LABEL, centerX - 100, startY + lineHeight * 4, 0xAAAAAA, false);
+			graphics.drawString(this.font, ROOM_LABEL, centerX - 100, startY + lineHeight * 5, 0xAAAAAA, false);
 		}
+		renderStylePreview(graphics);
 		if (dirty) {
 			graphics.drawCenteredString(this.font, Component.literal("§e* Unsaved changes"), this.width / 2, this.height - 60, 0xFFFF55);
 		}

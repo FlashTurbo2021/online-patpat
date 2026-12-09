@@ -21,6 +21,7 @@ public class ConfigManager {
 	private static int websocketPort = 8080;
 	private static boolean enabled = true;
 	private static final List<String> relayUrls = new ArrayList<>();
+	private static String patStyle = "default";
 	private static boolean dirty = false;
 
 	public static void load() {
@@ -33,6 +34,7 @@ public class ConfigManager {
 				if (json.has("websocketPort")) websocketPort = json.get("websocketPort").getAsInt();
 				if (json.has("roomName")) roomName = json.get("roomName").getAsString();
 				if (json.has("enabled")) enabled = json.get("enabled").getAsBoolean();
+				if (json.has("patStyle")) patStyle = json.get("patStyle").getAsString();
 				if (json.has("relayUrls")) {
 					JsonArray array = json.getAsJsonArray("relayUrls");
 					relayUrls.clear();
@@ -56,6 +58,7 @@ public class ConfigManager {
 			json.addProperty("websocketPort", websocketPort);
 			json.addProperty("roomName", roomName);
 			json.addProperty("enabled", enabled);
+			json.addProperty("patStyle", patStyle);
 			JsonArray array = new JsonArray();
 			for (String url : relayUrls) array.add(url);
 			json.add("relayUrls", array);
@@ -138,6 +141,18 @@ public class ConfigManager {
 
 	public static void markClean() {
 		dirty = false;
+	}
+
+	public static String getPatStyle() {
+		return patStyle;
+	}
+
+	public static void setPatStyle(String style) {
+		if (style == null) style = "default";
+		if (!patStyle.equals(style)) {
+			patStyle = style;
+			dirty = true;
+		}
 	}
 
 	public static Path getConfigPath() {

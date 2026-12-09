@@ -1,4 +1,4 @@
-	{
+{
 	"schemaVersion": 1,
 	"id": "online-patpat",
 	"version": "${version}",
@@ -26,11 +26,12 @@
 		"no-pat-pat.client.mixins.json"
 	],
 	"depends": {
-		"fabricloader": ">=0.15.0",
-		"minecraft": "~1.21.11",
-		"java": ">=21",
+		"fabricloader": ">=${loaderVersion}",
+		"minecraft": "${minecraftRange}",
+		"java": ">=${javaVersion}",
 		"fabric-api": "*",
-		"patpat": "*"
+		"patpat": "${patpatRange}",
+		"proxlib": ">=0.2.4"
 	},
 	"suggests": {
 		"modmenu": "*"

@@ -68,11 +68,11 @@ public class PatPatRendererIntegration {
         }
     }
 
-    public static void registerRelayPat(int targetEntityId, String fromPlayerUuid) {
-        if (!isAvailable()) {
-            LOGGER.debug("Renderer not available, skipping relay pat visualization");
-            return;
-        }
+	public static void registerRelayPat(int targetEntityId, String fromPlayerUuid, String style) {
+		if (!isAvailable()) {
+			LOGGER.debug("Renderer not available, skipping relay pat visualization");
+			return;
+		}
 
         try {
             Minecraft mc = Minecraft.getInstance();
@@ -98,10 +98,16 @@ public class PatPatRendererIntegration {
             UUID fromUuid = fromPlayerUuid != null ? UUID.fromString(fromPlayerUuid) : null;
             Object playerConfig = playerConfigOfMethod.invoke(null, "RelayPlayer", fromUuid);
 
-            // Call PatPatClientManager.pat(LivingEntity, PlayerConfig) directly
-            patMethod.invoke(null, livingEntity, playerConfig);
-            
-            // Locally swing the player's hand
+			// Call PatPatClientManager.pat(LivingEntity, PlayerConfig) directly
+			Object patEntity = patMethod.invoke(null, livingEntity, playerConfig);
+
+			if (patEntity != null && style != null) {
+				if (patEntity instanceof zov.flashturbo2021.client.duck.StyleablePatEntity styleable) {
+					styleable.setPatStyleId(style);
+				}
+			}
+
+			// Locally swing the player's hand
             if (fromPlayerUuid == null || fromPlayerUuid.equals(localPlayer.getStringUUID())) {
                 localPlayer.swing(net.minecraft.world.InteractionHand.MAIN_HAND, true);
             }

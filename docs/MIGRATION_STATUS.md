@@ -1,0 +1,14 @@
+# Fabric 1.21 backports
+
+Scope: Minecraft 1.21.1 through 1.21.10 (user narrowed scope on 2026-10-28). The user explicitly permits skipping expensive or difficult ports; do not publish unstable or unverified builds merely to cover every version.
+Existing 1.21.11 and 26.x ports remain separate.
+
+Reference: shared Online PatPat 1.3.0 source, including packet budget and animation cache fixes.
+Upstream PatPat versions are selected from the public Fabric release list saved in scratch/patpat-versions-current.json outside the source distribution. Minecraft 1.21.2 and 1.21.3 use PatPat 1.2.3; other new targets use 1.3.1.
+
+Adapters live in scripts/prepare-legacy.py. Generated sources are disposable build outputs.
+Do not include original Minecraft classes, upstream PatPat classes, dependency JARs, decompiled sources, or credentials in released source archives.
+
+Validation: all ten targets built successfully, each passing 638 packet regression checks. All ten clients initialized the addon and registered PatPat resources in Xvfb without mixin application errors. No multiplayer latency measurement was performed. Upstream PatPat 1.2.3 logs a handled initial whitelist creation error on 1.21.2/1.21.3; the addon subsequently clears and saves the list and applies packet mode successfully. See VERIFICATION.md.
+
+No targets were skipped: the shared adapter covered all ten without costly rewrites. Release artifacts are in dist/backports. Publication records are in docs/MODRINTH_BACKPORTS.json.
