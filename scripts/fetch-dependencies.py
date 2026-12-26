@@ -25,3 +25,11 @@ for name, spec in json.loads((root / 'dependencies.lock.json').read_text()).item
         raise SystemExit(f'SHA-512 mismatch: {name}')
     path.write_bytes(data)
     print(f'{name}: fetched and verified')
+
+from patch_proxlib import patch_proxlib
+
+patched_path = libs / 'proxlib-26.3.jar'
+patched = patch_proxlib((libs / 'proxlib-26.1.jar').read_bytes())
+if not patched_path.exists() or patched_path.read_bytes() != patched:
+    patched_path.write_bytes(patched)
+print(f'{patched_path.name}: patched from verified ProxLib 0.2.4')
