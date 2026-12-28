@@ -1,8 +1,8 @@
-# Online PatPat 1.3.3 — Fabric
+# Online PatPat 1.3.4-alpha.1 — Fabric
 
 **English** · [Русский](README.ru.md)
 
-Online PatPat is a client-side PatPat add-on that synchronizes pat animations in multiplayer. This release improves packet mode and adds Fabric ports for **1.21.1–1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, and 26.3**.
+Online PatPat is a client-side PatPat add-on that synchronizes pat animations in multiplayer. This release improves packet mode and adds Fabric ports for **1.21.1–1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3, 26.4, and 26.4.1**.
 
 ## Installation
 
@@ -26,6 +26,8 @@ Remove any previous Online PatPat JAR. Put **one** Online PatPat JAR for your Mi
 | 26.1.2 | 25 | 0.19.3 | 1.3.1+26.1+fabric | 0.155.3+26.1.2 |
 | 26.2 | 25 | 0.19.3 | 1.3.2+26.2+fabric | 0.161.0+26.2 |
 | 26.3 | 25 | 0.19.3 | 1.3.2+26.3+fabric | 0.165.0+26.3 |
+| 26.4 | 25 | 0.20.1 | 1.3.2 (26.4) | 0.169.3+26.4 |
+| 26.4.1 | 25 | 0.20.1 | 1.3.2 (26.4) | 0.169.3+26.4.1 |
 
 Install [PatPat](https://modrinth.com/mod/patpat) and [Fabric API](https://modrinth.com/mod/fabric-api) separately. ProxLib is bundled with Online PatPat. If ProxLib is already installed separately or bundled with PatPat, Fabric Loader selects one compatible copy.
 
