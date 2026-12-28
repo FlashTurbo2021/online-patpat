@@ -88,5 +88,11 @@
     "sounds": [
       "online-patpat:stop_i_not_pleased"
     ]
+  },
+  "style.tyap_tyap": {
+    "category": "player",
+    "sounds": [
+      "online-patpat:tyap_tyap"
+    ]
   }
 }

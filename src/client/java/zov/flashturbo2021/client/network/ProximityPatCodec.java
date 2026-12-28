@@ -10,7 +10,8 @@ public final class ProximityPatCodec {
             "default", "meow_meow", "murmur", "metal_pipe", "tickle_me_v1_6",
             "piston_animation", "blahaj_no_dave", "pyatochka_patpat", "pointed_dripstone",
             "bonk_bonk_animation", "nuke-patpat", "hide_hand_1_0_0", "maceanimation",
-            "pizza", "explosion_animation", "patpat_loomian_ecstatic_v1_11", "stop_i_not_pleased");
+            "pizza", "explosion_animation", "patpat_loomian_ecstatic_v1_11", "stop_i_not_pleased",
+            "tyap_tyap");
 
     private ProximityPatCodec() {}
 

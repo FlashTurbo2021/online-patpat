@@ -20,7 +20,7 @@ public class PacketRegressionTest {
             byte[] stock = ProximityPatCodec.encode(entityId, "default");
             require(stock.length <= 5, "stock VarInt size");
             require(ProximityPatCodec.decodeStyle(stock).equals("default"), "stock compatibility");
-            for (String style : new String[]{"meow_meow", "metal_pipe", "patpat_loomian_ecstatic_v1_11"}) {
+            for (String style : new String[]{"meow_meow", "metal_pipe", "patpat_loomian_ecstatic_v1_11", "tyap_tyap"}) {
                 byte[] compact = ProximityPatCodec.encode(entityId, style);
                 require(compact.length == stock.length + 2, "bounded extension");
                 require(Arrays.equals(stock, Arrays.copyOf(compact, stock.length)), "unchanged entity ID");

@@ -231,6 +231,15 @@ public class PatStyleRegistry {
 			-0.3f,
 			0f
 		));
+		register(new PatStyle(
+			"tyap_tyap",
+			"Тяп-тяп",
+			Identifier.fromNamespaceAndPath("online-patpat", "textures/gui/styles/tyap_tyap.png"),
+			Identifier.fromNamespaceAndPath("online-patpat", "style.tyap_tyap"),
+			20, 600,
+			1.55f, 1.55f,
+			0f, -0.1f, 0f
+		));
 	}
 
 	public static void register(PatStyle style) {
