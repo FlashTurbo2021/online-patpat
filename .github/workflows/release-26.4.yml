@@ -1,0 +1,28 @@
+name: Release Minecraft 26.4 ports
+on:
+  push:
+    branches: [release/26.4]
+    paths: [.github/workflows/release-26.4.yml]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.9.3'
+      - run: python3 scripts/fetch-dependencies.py
+      - run: |
+          gradle --no-daemon -p versions/26.4 build
+          gradle --no-daemon -p versions/26.4.1 build
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v1.3.4-alpha.1 versions/26.4/build/libs/*+26.4.jar versions/26.4.1/build/libs/*+26.4.1.jar --verify-tag --prerelease --title 'Online PatPat 1.3.4 alpha 1' --notes 'Fabric ports for Minecraft 26.4 and 26.4.1. Requires PatPat 1.3.3 and Fabric API. Includes patched ProxLib.'
