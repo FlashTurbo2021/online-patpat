@@ -113,6 +113,7 @@ if (project.modern.toBoolean()) {
         from("${sharedRoot}/src/client/java")
         into(prepared)
         inputs.property('minecraftVersion', project.minecraft_version)
+        inputs.file("${sharedRoot}/common.gradle")
         filter { String line ->
             if (!project.minecraft_version.startsWith('26.1')) {
                 line = line.replace('whoPatted.getUuid()', 'whoPatted.uuid()')
@@ -123,12 +124,19 @@ if (project.modern.toBoolean()) {
             line = line.replace('GuiGraphics', 'GuiGraphicsExtractor')
             line = line.replace('void render(', 'void extractRenderState(')
             line = line.replace('super.render(', 'super.extractRenderState(')
+            if (project.minecraft_version in ['26.4', '26.4.1']) {
+                line = line.replace('extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta)',
+                    'extractRenderState(GuiGraphicsExtractor graphics)')
+                line = line.replace('super.extractRenderState(graphics, mouseX, mouseY, delta)', 'super.extractRenderState(graphics)')
+                line = line.replace('net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED',
+                    'net.minecraft.client.gui.GuiPipeline.TEXTURED')
+            }
             line = line.replace('.drawCenteredString(', '.centeredText(')
             line = line.replace('.drawString(', '.text(')
             if (!project.minecraft_version.startsWith('26.1')) {
                 line = line.replace('.setScreen(', '.setScreenAndShow(')
             }
-            if (project.minecraft_version == '26.3') {
+            if (project.minecraft_version in ['26.3', '26.4', '26.4.1']) {
                 line = line.replace('net.minecraft.util.Util.getPlatform().openUri(new URI(GITHUB_URL));', 'defaultHandleClickEvent(new net.minecraft.network.chat.ClickEvent.OpenUrl(new URI(GITHUB_URL)), minecraft, this);')
                 line = line.replace('localPlayer.swing(net.minecraft.world.InteractionHand.MAIN_HAND, true)',
                     'localPlayer.swing(net.minecraft.world.InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, true)')

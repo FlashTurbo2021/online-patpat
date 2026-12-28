@@ -6,6 +6,8 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 from zipfile import ZipFile
 
+from patch_proxlib import patch_proxlib
+
 root = Path(__file__).resolve().parents[1]
 libs = root / 'libs'
 libs.mkdir(exist_ok=True)
@@ -26,10 +28,10 @@ for name, spec in json.loads((root / 'dependencies.lock.json').read_text()).item
     path.write_bytes(data)
     print(f'{name}: fetched and verified')
 
-from patch_proxlib import patch_proxlib
-
-patched_path = libs / 'proxlib-26.3.jar'
-patched = patch_proxlib((libs / 'proxlib-26.1.jar').read_bytes())
-if not patched_path.exists() or patched_path.read_bytes() != patched:
-    patched_path.write_bytes(patched)
-print(f'{patched_path.name}: patched from verified ProxLib 0.2.4')
+upstream_proxlib = (libs / 'proxlib-26.1.jar').read_bytes()
+for version, minecraft_versions in [('26.3', '26.3'), ('26.4', ['26.4', '26.4.1'])]:
+    patched_path = libs / f'proxlib-{version}.jar'
+    patched = patch_proxlib(upstream_proxlib, version, minecraft_versions)
+    if not patched_path.exists() or patched_path.read_bytes() != patched:
+        patched_path.write_bytes(patched)
+    print(f'{patched_path.name}: patched from verified ProxLib 0.2.4')
