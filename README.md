@@ -1,8 +1,8 @@
-# Online PatPat 1.3.4-alpha.1 — Fabric
+# Online PatPat 1.3.4 — Fabric
 
 **English** · [Русский](README.ru.md)
 
-Online PatPat is a client-side PatPat add-on that synchronizes pat animations in multiplayer. This release improves packet mode and adds Fabric ports for **1.21.1–1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3, 26.4, and 26.4.1**.
+Online PatPat is a client-side PatPat add-on that synchronizes pat animations in multiplayer. The [1.3.4 release](https://github.com/FlashTurbo2021/online-patpat/releases/tag/v1.3.4) improves packet mode and adds Fabric ports for **1.21.1–1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3, 26.4, and 26.4.1**.
 
 ## Installation
 
