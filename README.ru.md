@@ -1,8 +1,8 @@
-# Online PatPat 1.3.4-alpha.1 — Fabric
+# Online PatPat 1.3.4 — Fabric
 
 [English](README.md) · **Русский**
 
-Оптимизация пакетного режима аддона Online PatPat и порты Fabric для **1.21.1–1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3, 26.4, 26.4.1**.
+[Online PatPat 1.3.4](https://github.com/FlashTurbo2021/online-patpat/releases/tag/v1.3.4) улучшает пакетный режим аддона и включает порты Fabric для **1.21.1–1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3, 26.4, 26.4.1**.
 
 ## Установка
 
